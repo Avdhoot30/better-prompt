@@ -1,0 +1,31 @@
+{
+  "name": "better-prompt",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "eval:prompts": "node --env-file-if-exists=.env.local --import tsx scripts/evaluate-prompts.ts",
+    "check:openai": "node --env-file-if-exists=.env.local --import tsx scripts/check-openai.ts",
+    "check:openrouter": "node --env-file-if-exists=.env.local --import tsx scripts/check-api.ts --openrouter",
+    "check:api": "node --env-file-if-exists=.env.local --import tsx scripts/check-api.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^16.1.0",
+    "openai": "^7.79.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.0"
+  }
+}

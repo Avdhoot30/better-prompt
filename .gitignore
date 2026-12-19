@@ -1,0 +1,13 @@
+node_modules/
+.npm-cache/
+.next/
+out/
+*.tsbuildinfo
+.env*.local
+.env
+.env.*
+!.env.example
+evals/results/
+.playwright-mcp/
+artifacts/
+.vercel/
