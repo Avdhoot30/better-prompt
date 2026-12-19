@@ -48,3 +48,13 @@ test('disabled, unconfigured and cross-origin checks do not contact the provider
   const cross = new Request('http://localhost/api/ai-status', { headers: { origin: 'https://other.example' } });
   assert.equal((await missing(cross)).status, 403); assert.equal(calls, 0);
 });
+
+test('invalid model configuration is diagnosed before sending any provider request', async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error('Unexpected provider call'); };
+  try {
+    const status = await checkProviderHealth({ ...config, model: '', configurationError: 'MODEL' });
+    assert.equal(status.status, 'unavailable'); assert.match(status.message, /model setting is invalid/); assert.equal(calls, 0);
+  } finally { globalThis.fetch = original; }
+});

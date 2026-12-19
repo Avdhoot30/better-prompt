@@ -12,6 +12,12 @@ test('provider selection recognizes OpenRouter keys and never routes them to Ope
   assert.equal(getProviderConfig({ OPENAI_API_KEY: 'openai-test' })?.provider, 'openai');
 });
 
+test('credentials pasted into a model setting are rejected without retaining them as model names', () => {
+  const config = getProviderConfig({ OPENROUTER_API_KEY: 'correct-test-key', OPENROUTER_MODEL: 'sk-or-test-not-a-model' });
+  assert.equal(config?.configurationError, 'MODEL'); assert.equal(config?.model, '');
+  assert.equal(getProviderConfig({ OPENROUTER_API_KEY: 'correct-test-key', OPENROUTER_MODEL: 'invalid model name' })?.configurationError, 'MODEL');
+});
+
 test('OpenRouter uses its endpoint, schema, bounded output and parsed response', async () => {
   const original = globalThis.fetch;
   const decision = { status: 'ready', category: 'Code', intent: 'Write a Python palindrome checker.', prompt: 'Write a Python palindrome checker with examples and edge case tests.', questions: [], assumptions: [], improvements: ['Added edge cases'] };

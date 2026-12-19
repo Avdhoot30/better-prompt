@@ -2,6 +2,8 @@
 
 ## Current preview mode
 
+Keep model identifiers and credentials separate: `OPENROUTER_MODEL=openrouter/free`, while the actual key goes only into sensitive `OPENROUTER_API_KEY`. Model configuration is validated before provider calls; credential-looking values are rejected without being echoed or sent as model names.
+
 ### Startup status and generation feedback
 
 The top-bar indicator calls `/api/ai-status` when the app mounts and reconnects. It verifies provider authentication and model metadata without generating content. Server checks are deduplicated and cached for 60 seconds on success (15 seconds on failure); responses are private to the browser with `Cache-Control: no-store`. Keys and raw provider metadata never reach the browser. A connection check cannot guarantee later generation quota/capacity. The label changes from **AI connected** to **AI ready** only after a real generation succeeds; a failed generation immediately shows an unavailable indicator. Click the indicator to inspect the reason or retry. Offline users see a separate offline state.

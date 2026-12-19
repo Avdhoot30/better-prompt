@@ -7,6 +7,7 @@ type Config = NonNullable<ReturnType<typeof getProviderConfig>>;
 const result = (status: AIHealth['status'], message: string): AIHealth => ({ status, message, checkedAt: new Date().toISOString(), generationVerified: false });
 
 export async function checkProviderHealth(config: Config): Promise<AIHealth> {
+  if (config.configurationError) return result('unavailable', 'The model setting is invalid. Set OPENROUTER_MODEL to a model name such as openrouter/free; keep the key only in OPENROUTER_API_KEY.');
   if (!config.key) return result('unavailable', 'The AI connection is not configured. Local guidance is available.');
   try {
     if (config.provider === 'openrouter') {
