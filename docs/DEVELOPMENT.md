@@ -2,6 +2,12 @@
 
 ## Current preview mode
 
+### Open a prompt in its target tool
+
+The result page includes an **Open with** selector and **Copy & open** action for ChatGPT, Claude, Gemini and Midjourney. It uses the edited prompt, attempts clipboard copying on the user click, and opens the selected site's fixed HTTPS destination in a new tab with `noopener noreferrer`. It does not call an AI API or automatically control the destination website. Clipboard denial is reported with a manual-copy alternative. Choosing a tool also updates the user's preference, respecting temporary overrides.
+
+ChatGPT and Claude have an optional **Try a direct prompt link** mode using their reported `q` query parameter. It is off by default, includes text in the URL/history, depends on the destination's current behavior and sign-in state, and may start a ChatGPT conversation automatically. It is not a guaranteed paste integration. Encoded links above 1,800 characters fall back to clipboard without truncating the prompt. Gemini and Midjourney use copy/open because no supported universal prefill integration was verified. Other tools can use the existing Copy prompt action.
+
 Keep model identifiers and credentials separate: `OPENROUTER_MODEL=openrouter/free`, while the actual key goes only into sensitive `OPENROUTER_API_KEY`. Model configuration is validated before provider calls; credential-looking values are rejected without being echoed or sent as model names.
 
 ### Startup status and generation feedback
